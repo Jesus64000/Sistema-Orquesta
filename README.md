@@ -1,205 +1,159 @@
+# 🎵 Sistema Nacional de Orquestas — Plataforma de Gestión Integral
 
-# Sistema Nacional de Orquestas
+[![React](https://img.shields.io/badge/React-19.1-61DAFB?style=flat-square&logo=react&logoColor=black)](https://react.dev/)
+[![Vite](https://img.shields.io/badge/Vite-7.1-646CFF?style=flat-square&logo=vite&logoColor=white)](https://vite.dev/)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4.1-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
+[![Node.js](https://img.shields.io/badge/Node.js-Express_5-339933?style=flat-square&logo=node.js&logoColor=white)](https://expressjs.com/)
+[![MySQL](https://img.shields.io/badge/DB-MySQL-4479A1?style=flat-square&logo=mysql&logoColor=white)](https://www.mysql.com/)
 
-<p align="center">
-   <img src="https://upload.wikimedia.org/wikipedia/commons/6/6a/Orquesta_Sinf%C3%B3nica_Nacional_de_Venezuela.jpg" width="400" alt="Sistema Nacional de Orquestas"/>
-</p>
+> **Arquitectura:** Full-Stack desacoplado (SPA React 19 + API REST Express 5 + MySQL)  
+> **Seguridad:** Autenticación JWT + contraseñas con bcrypt + control de acceso por roles y permisos  
+> **Pruebas:** `node --test` (backend) y `Vitest` (frontend)
 
-Plataforma web integral para la gestión de alumnos, programas, instrumentos, eventos y usuarios del Sistema Nacional de Orquestas.
-
----
-
-## 📑 Tabla de Contenido
-
-<details>
-<summary><strong>Ver índice completo</strong></summary>
-
-- [📦 Estructura del Proyecto](#estructura-del-proyecto)
-- [🚀 Descripción General del Sistema](#descripción-general-del-sistema)
-- [⚙️ Instalación y Ejecución](#instalación-y-ejecución)
-- [📚 Documentación de la API](#documentación-de-la-api)
-- [🛠️ Dependencias principales](#dependencias-principales)
-- [🗄️ Estructura del Backend](#estructura-del-backend)
-# Sistema Nacional de Orquestas
-
-![Orquesta](https://upload.wikimedia.org/wikipedia/commons/6/6a/Orquesta_Sinf%C3%B3nica_Nacional_de_Venezuela.jpg)
-
-Plataforma web para la gestión de alumnos, programas, instrumentos, eventos y usuarios del Sistema Nacional de Orquestas.
-
-Este repositorio contiene la API (backend) construída con Node.js/Express y la interfaz cliente (frontend) con React + Vite.
+**Sistema Nacional de Orquestas** es una plataforma web integral para la gestión administrativa de **alumnos, programas musicales, instrumentos, eventos y usuarios**, con control granular de permisos, exportación de reportes en múltiples formatos y visualización de métricas.
 
 ---
 
-## Índice rápido
+## 🌟 Características Principales
 
-- Descripción general
-- Requisitos y Quick Start (backend y frontend)
-- Variables de entorno importantes
-- Estructura del proyecto
-- Notas para desarrolladores
-- Documentación y recursos
+### 🎼 Gestión Operativa
+- **Alumnos, programas e instrumentos:** registro, consulta y seguimiento centralizado desde una SPA sin recargas.
+- **Eventos y calendario:** planificación y administración de actividades con selección de fechas (`flatpickr`).
+- **Visualización de datos:** métricas y gráficos interactivos integrados en el panel (`recharts`).
 
----
+### 🔐 Seguridad y Control de Acceso
+- **Autenticación con JWT:** sesiones firmadas y protección de rutas tanto en API como en cliente.
+- **Permisos por rol:** catálogo centralizado (`backend/permissionsCatalog.js`) que controla acciones permitidas en backend y elementos visibles en UI.
+- **Gestión multimedia segura:** carga y procesamiento de imágenes con `multer` y `sharp`.
 
-## Descripción general
-
-El sistema está compuesto por dos piezas principales:
-
-- Backend: API REST en Node.js y MySQL. Gestiona autenticación (JWT), permisos por roles, entidades (alumnos, programas, instrumentos, eventos, usuarios) y exportación de datos.
-- Frontend: Single Page App en React (Vite). Consume la API, gestiona sesión en localStorage y aplica controles de UI basados en permisos.
-
-La arquitectura es modular para facilitar extensiones y mantenimiento.
+### 📊 Exportación y Reportes
+- Generación de reportes y listados en **PDF** (`pdfkit`), **Excel** (`exceljs` / `xlsx`) y **CSV** (`csv-writer`).
 
 ---
 
-## Requisitos
+## 🏗️ Arquitectura
 
-- Node.js >= 18 (recomendado)
-- npm (o pnpm/yarn)
-- MySQL (local o en contenedor)
-
-Recomendado usar un entorno de desarrollo con Docker para la base de datos o una instancia MySQL local.
+```mermaid
+flowchart LR
+    WEB["Frontend<br/>React 19 + Vite + Tailwind v4"] -->|"Axios + JWT"| API["Backend API<br/>Node.js + Express 5"]
+    API --> DB[("MySQL<br/>mysql2")]
+    API --> EXP["Exportación<br/>PDF / Excel / CSV"]
+    API --> IMG["Multimedia<br/>Multer + Sharp"]
+```
 
 ---
 
-## Quick Start
+## 🛠️ Stack Tecnológico
 
-Estos son los pasos mínimos para levantar el proyecto en desarrollo.
+### Frontend (`sistema-orquesta/`)
+- **Framework:** React 19 + Vite 7.
+- **Estilos e iconos:** Tailwind CSS v4 (`@tailwindcss/vite`), `clsx`, `lucide-react`.
+- **Enrutamiento y estado:** React Router DOM 7 + Context API.
+- **Gráficos y UI:** Recharts 3, `react-flatpickr`, `react-hot-toast`.
+- **Testing:** Vitest + Testing Library (`jsdom`).
 
-1) Backend
+### Backend (`backend/`)
+- **Runtime y Framework:** Node.js (ESM) + Express 5.
+- **Base de Datos:** MySQL (`mysql2`).
+- **Seguridad:** `jsonwebtoken` (JWT), `bcrypt`, `cors`.
+- **Archivos y exportación:** `multer`, `sharp`, `pdfkit`, `exceljs`, `xlsx`, `csv-writer`.
+- **Testing:** `node --test` nativo.
 
+---
+
+## 📁 Estructura del Repositorio
+
+```text
+Sistema-Orquesta/
+├── backend/                    # API REST en Node.js + Express 5
+│   ├── boot/                   # Rutinas de arranque y migraciones
+│   ├── export/                 # Generación de reportes (PDF/Excel/CSV)
+│   ├── helpers/                # Utilidades compartidas
+│   ├── middleware/             # Autenticación, permisos y validaciones
+│   ├── routes/                 # Endpoints REST por entidad
+│   ├── tests/                  # Pruebas con node --test
+│   ├── permissionsCatalog.js   # Catálogo de permisos por rol
+│   ├── app.js                  # Configuración de Express
+│   └── index.js                # Punto de entrada (puerto 4000)
+├── sistema-orquesta/           # SPA Frontend en React 19 + Vite
+│   └── src/
+│       ├── api/                # Clientes Axios hacia el backend
+│       ├── components/         # Componentes reutilizables
+│       ├── context/            # Estado global de sesión/permisos
+│       ├── pages/              # Vistas principales
+│       ├── tests/              # Pruebas con Vitest
+│       └── utils/              # Helpers de UI
+└── docs/                       # Documentación técnica y scripts SQL
+```
+
+---
+
+## 🚀 Guía Rápida de Inicio
+
+### Requisitos previos
+- **Node.js >= 18** y **npm**.
+- **MySQL** (local o en contenedor).
+
+### 1. Backend (`http://localhost:4000`)
 ```bash
 cd backend
 npm install
-# configurar variables de entorno (ver sección "Variables de entorno")
-# levantar la API (puerta por defecto 4000)
+# Configura tu archivo .env (ver tabla inferior)
 npm start
 ```
 
-2) Frontend
-
+### 2. Frontend (`http://localhost:5173`)
 ```bash
 cd sistema-orquesta
 npm install
 npm run dev
 ```
 
-Por defecto el frontend de desarrollo (Vite) sirve en http://localhost:5173 y el backend en http://localhost:4000.
-
-Si necesitas ejecutar las pruebas del backend (si existen y están preparadas):
-
+### 3. Pruebas
 ```bash
-cd backend
-npm test
+# Backend
+cd backend && npm test
+
+# Frontend
+cd sistema-orquesta && npm test
 ```
 
 ---
 
-## Variables de entorno (principales)
+## ⚙️ Variables de Entorno Principales (`backend/.env`)
 
-Configura estas variables para entornos de desarrollo/producción (por ejemplo con un `.env`):
-
-- DB_HOST — host de MySQL (ej. localhost)
-- DB_USER — usuario de BD
-- DB_PASS — contraseña
-- DB_NAME — nombre de la base de datos
-- JWT_SECRET — secreto para firmar tokens JWT (obligatorio en producción)
-- PORT — puerto del backend (por defecto 4000)
-- MIGRATIONS — `off` para desactivar la ejecución automática de migraciones en arranque
-- TRUST_PROXY — `1` si la app está detrás de proxy y quiere confiar en X-Forwarded-* (relevante para rate limiting por IP)
-- ALLOW_DEV_USER — (opcional) permitir carga de usuario de desarrollo (header `x-user-id` o query `_devrole`). Usar SOLO en desarrollo.
-
-Ejemplo `.env` (NO subir a repositorio):
-
-```
-DB_HOST=localhost
-DB_USER=root
-DB_PASS=secreto
-DB_NAME=sistema_orquesta
-JWT_SECRET=una_clave_segura
-PORT=4000
-MIGRATIONS=on
-TRUST_PROXY=0
-ALLOW_DEV_USER=1
-```
+| Variable | Descripción | Ejemplo / Default |
+| :--- | :--- | :--- |
+| `DB_HOST` | Host de MySQL | `localhost` |
+| `DB_USER` | Usuario de base de datos | `root` |
+| `DB_PASS` | Contraseña de base de datos | `tu_password` |
+| `DB_NAME` | Nombre de la base de datos | `sistema_orquesta` |
+| `JWT_SECRET` | Secreto para firmar tokens JWT | *(obligatorio en prod)* |
+| `PORT` | Puerto del servidor API | `4000` |
+| `MIGRATIONS` | Desactiva migraciones al arrancar con `off` | `on` |
+| `TRUST_PROXY` | Confianza en `X-Forwarded-*` detrás de proxy | `1` |
+| `ALLOW_DEV_USER` | Habilita usuario de prueba (**solo desarrollo**) | `false` |
 
 ---
 
-## Estructura del proyecto (resumen)
+## 📖 Directorio de Documentación (`docs/`)
 
-```
-/backend                 # API Node.js + migraciones + routes
-  ├─ db.js
-  ├─ index.js
-  ├─ app.js
-  ├─ routes/
-  ├─ middleware/
-  └─ migrations/
-
-/sistema-orquesta        # Frontend React (Vite)
-  ├─ src/
-  │  ├─ api/
-  │  ├─ components/
-  │  ├─ context/
-  │  └─ pages/
-  └─ package.json
-
-/docs                    # Documentación técnica y guías
-
-README.md
-```
+| Documento | Contenido |
+| :--- | :--- |
+| [`docs/API.md`](docs/API.md) | Especificación de endpoints de la API REST. |
+| [`docs/arquitectura.md`](docs/arquitectura.md) | Diseño general y flujo del sistema. |
+| [`docs/auth.md`](docs/auth.md) | Flujo de autenticación JWT y manejo de sesión. |
+| [`docs/permisos.md`](docs/permisos.md) | Modelo de roles y permisos granulares. |
+| [`docs/seguridad.md`](docs/seguridad.md) | Buenas prácticas y controles de seguridad. |
+| [`docs/modelos.md`](docs/modelos.md) | Entidades y relaciones del dominio. |
+| [`docs/Base_de_datos_estructura.sql`](docs/Base_de_datos_estructura.sql) | Esquema SQL de la base de datos. |
+| [`docs/datos_semilla.sql`](docs/datos_semilla.sql) | Datos iniciales de prueba. |
+| [`docs/instalacion.md`](docs/instalacion.md) | Guía detallada de instalación. |
+| [`docs/thunder-client-pruebas.md`](docs/thunder-client-pruebas.md) | Colección de pruebas manuales de API. |
+| [`docs/changelog.md`](docs/changelog.md) | Historial de cambios. |
 
 ---
 
-## Notas importantes para desarrolladores
-
-- Contraseñas: el sistema usa bcrypt en varios puntos (login, cambio de contraseña). Hay un `TODO` en el endpoint de creación de usuarios (`backend/routes/usuarios.js`) para asegurar que siempre se hashee la contraseña al crear cuentas. Verificar antes de poner en producción.
-- Permisos: el backend centraliza el catálogo de permisos en `backend/permissionsCatalog.js`. El frontend transforma `effectivePerms` en tokens `recurso:accion` para el control de UI.
-- Usuario de desarrollo: existe soporte para inyectar un usuario de desarrollo (`x-user-id` o `_devrole`) para facilitar testing en local. Asegúrate de desactivar esto en producción (controlado por `ALLOW_DEV_USER` / `NODE_ENV`).
-- Rate limiting: la implementación actual (`middleware/rateLimit.js`) es en memoria. No es adecuada para despliegues en múltiples instancias — se recomienda usar Redis o un servicio centralizado si se escala.
-
----
-
-## Migraciones
-
-Las migraciones están en `backend/migrations/`. Por defecto, en el arranque (`index.js`) se ejecuta `ensureMigrations` salvo que `MIGRATIONS=off`.
-
-Si prefieres controlar las migraciones manualmente, pon `MIGRATIONS=off` y ejecuta el script que corresponda desde `migrations/`.
-
----
-
-## Tests y calidad
-
-- Backend: `npm test` en `backend/` ejecuta pruebas Node.js (`node --test`). Revisa `backend/tests/`.
-- Frontend: `npm test` en `sistema-orquesta/` usa Vitest si está configurado.
-
-Es recomendable añadir un pipeline CI que ejecute linter y tests para cada PR.
-
----
-
-## Recursos y documentación
-
-- Documentación de la API y modelos: ver carpeta `docs/` (`api.md`, `modelos.md`, `arquitectura.md`).
-- Guía de instalación avanzada y troubleshooting: `docs/instalacion.md`.
-- Historial de cambios: `docs/changelog.md`.
-
----
-
-## Cómo contribuir
-
-1. Abre un issue describiendo la mejora o bug.
-2. Crea una rama con un nombre claro: `feature/<tema>` o `fix/<tema>`.
-3. Añade tests para cambios de lógica cuando aplique.
-4. Abre un pull request describiendo los cambios.
-
-Consulta `docs/contribuir.md` para el flujo de trabajo y las convenciones de código.
-
----
-
-## Contacto
-
-Para dudas o soporte, abre un issue en el repositorio o contacta con el equipo responsable.
-
----
-
-*Este README fue reorganizado para facilitar la incorporación de nuevos desarrolladores y la puesta en marcha rápida del proyecto. Si quieres que también actualice los README específicos de `backend/` y `sistema-orquesta/`, dime y los rehago manteniendo el mismo nivel de detalle.*
+<p align="center">
+  <b>Jesus Paz</b> · <a href="https://github.com/Jesus64000">GitHub</a> · <a href="https://www.linkedin.com/in/jesus-paz-32b69b204/">LinkedIn</a>
+</p>
