@@ -34,11 +34,11 @@
 ## 🏗️ Arquitectura
 
 ```mermaid
-flowchart LR
-    WEB["Frontend<br/>React 19 + Vite + Tailwind v4"] -->|"Axios + JWT"| API["Backend API<br/>Node.js + Express 5"]
-    API --> DB[("MySQL<br/>mysql2")]
-    API --> EXP["Exportación<br/>PDF / Excel / CSV"]
-    API --> IMG["Multimedia<br/>Multer + Sharp"]
+graph LR
+    WEB["Frontend - React 19, Vite, Tailwind v4"] -->|"Axios + JWT"| API["Backend API - Express 5"]
+    API --> DB[("MySQL - mysql2")]
+    API --> EXP["Exportacion - PDF, Excel, CSV"]
+    API --> IMG["Multimedia - Multer + Sharp"]
 ```
 
 ---
